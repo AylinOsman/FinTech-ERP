@@ -102,7 +102,6 @@ class CompanyApp(ctk.CTk):
         btn_login = ctk.CTkButton(self.login_frame if hasattr(self, 'login_frame') else login_box, text="Verify & Unlock", width=240, command=lambda: self.check_credentials(target_page))
         btn_login.pack(padx=40, pady=15)
 
-        # СУПЕР ПОЛЕЗЕН БУТОН ЗА АВТОМАТИЧНО ПЪЛНЕНЕ НА ДАННИ ПРЕД КОМИСИЯТА
         btn_demo = ctk.CTkButton(login_box, text="⚡ Load Demo Dataset", fg_color="transparent", text_color="#2ED573", hover=False, command=self.load_demo_data)
         btn_demo.pack(padx=40, pady=(0, 15))
 
@@ -118,7 +117,7 @@ class CompanyApp(ctk.CTk):
             messagebox.showerror("Error", "Invalid credentials!")
 
     def load_demo_data(self):
-        """Пълни базата с готови данни за 1 секунда, ако потребителят иска."""
+
         demo_records = [
             ("Cloud Infrastructure Setup", "Hardware", 8500.00),
             ("E-Commerce Mobile App", "Software", 4200.00),
@@ -158,7 +157,6 @@ class CompanyApp(ctk.CTk):
         self.refresh_dashboard_data()
 
     def refresh_dashboard_data(self, *args):
-        """Преизчислява картите и таблицата според избрания филтър"""
         for widget in self.cards_frame.winfo_children(): widget.destroy()
         for widget in self.table_frame.winfo_children(): widget.destroy()
 
